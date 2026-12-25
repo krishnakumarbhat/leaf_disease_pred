@@ -170,3 +170,9 @@ features with SVM for accurate leaf disease classification. However, further
 investigations and optimizations can be performed to enhance the system's
 performance and explore other feature extraction and classification
 techniques
+
+## License
+
+The code written for this repository is under the MIT License, see [LICENSE](LICENSE).
+The PlantVillage photos and `potato-disease-classification-main.zip` come from other
+authors. They keep their own terms and are not covered by it.
