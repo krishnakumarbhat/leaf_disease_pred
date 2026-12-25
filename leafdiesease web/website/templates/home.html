@@ -1,14 +1,17 @@
 {% extends 'base.html' %}
 
 {% block content %}
-    <h2>Upload an Image</h2>
+    <h2>Photo of a grape leaf</h2>
     <form action="/" method="POST" enctype="multipart/form-data">
-        <input type="file" name="file">
+        <input type="file" name="file" accept="image/*" required>
         <button type="submit">Detect</button>
     </form>
 
     {% if result %}
         <h2>Result: {{ result }}</h2>
+        <p>One grape leaf on a plain background works best. For other plants the answer has no meaning.</p>
+    {% endif %}
+    {% if error %}
+        <p role="alert">{{ error }}</p>
     {% endif %}
 {% endblock %}
-      
