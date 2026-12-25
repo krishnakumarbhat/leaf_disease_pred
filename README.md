@@ -1,4 +1,38 @@
 # leaf_disease_pred
+A web page that names the disease of a **grape leaf** from a photo: black rot, measles (esca), leaf blight, or healthy. Classic image features (HoG, LBP, GLCM) and an SVM, no neural network.
+
+## Try it
+```bash
+cd "leafdiesease web"
+pip install -r requirements.txt
+python main.py                 # http://localhost:5000
+python leaf_model.py photo.jpg # or without the web page
+```
+The model (`model.joblib`) is included. Load only model files that you trust: they can run code.
+
+## Results, measured again in December 2026
+4,062 photos of 1,333 leaves from [PlantVillage](https://github.com/spMohanty/PlantVillage-Dataset), five-fold cross-validation. Many leaves were photographed several times, so **all photos of one leaf are on the same side of the split**. Always answering with the largest class gives 0.340.
+
+| Features | Classifier | Accuracy (lowest and highest fold) | Balanced accuracy |
+|---|---|---|---|
+| LBP | SVM | 0.758 (0.737 to 0.785) | 0.764 |
+| LBP | KNN | 0.686 (0.670 to 0.722) | 0.685 |
+| GLCM | SVM | 0.806 (0.789 to 0.820) | 0.832 |
+| GLCM | KNN | 0.772 (0.746 to 0.786) | 0.786 |
+| HoG | SVM | 0.850 (0.842 to 0.861) | 0.867 |
+| HoG | KNN | 0.767 (0.754 to 0.781) | 0.743 |
+| **HoG + LBP + GLCM** | **SVM** | **0.889** (0.876 to 0.903) | **0.901** |
+| HoG + LBP + GLCM | KNN | 0.794 (0.776 to 0.806) | 0.773 |
+
+The best combination confuses mostly black rot and measles (333 of its 451 mistakes).
+
+Repeat it: `python leaf_model.py compare DATA`, with DATA a clone of the PlantVillage repository.
+
+**Limits:** the photos show single leaves on a plain background. Photos from a real vineyard were not tested, and the answer for any other plant has no meaning.
+
+## The first version (2023)
+The text and the notebooks below are the original project. Its numbers come from a random split over three diseases without healthy leaves, so photos of the same leaf could be in training and in test; do not compare them with the table above. The text also contradicts itself: HoG with SVM is 0.74 in the list and 0.88 in the conclusion.
+
 This is website in which you can upload leaf to find weather your plant has disease 
 
 
